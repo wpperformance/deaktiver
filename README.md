@@ -53,6 +53,7 @@ return [
     'rest_user' => true,
     'login_url' => true,
     'login_lang_selector' => true,
+    'random-url' => true,
 ];
 ```
 
@@ -79,6 +80,7 @@ Labels and descriptions for the admin UI come from `config/options.php`.
 | `rest_user` | `/wp/v2/users` for anonymous requests |
 | `login_url` | Login logo URL/title point to the current site |
 | `login_lang_selector` | Language dropdown on `wp-login.php` |
+| `random-url` | WordPress 7.2 `/random/` URL and its archive variants (`/random/category/…`, `/random/author/…`), which redirect visitors to a random post; rewrite rules are flushed once after enabling |
 
 ### Posts option
 
@@ -135,6 +137,10 @@ The public base path is derived from the plugin folder so Bedrock (`/app/plugins
 ---
 
 ## Changelog
+
+### 1.6.0
+
+- **Random URL**: new `random-url` option to disable the WordPress 7.2 `/random/` endpoint (on by default in core), which 302-redirects visitors to a randomly picked published post. Applies the core filter `wp_enable_random_content_redirect` set to `false` — no random rewrite rules are generated, the random query variable is ignored, and the “Random base” field is hidden from Settings → Permalinks — and flushes the rewrite rules once after enabling so the stored `/random/` rules disappear.
 
 ### 1.5.3
 

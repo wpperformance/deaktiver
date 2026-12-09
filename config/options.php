@@ -69,4 +69,8 @@ return [
         'label' => __('Login Language Selector', 'deaktiver'),
         'description' => __('Disable login language selector', 'deaktiver'),
     ],
+    'random-url' => [
+        'label' => __('Random URL', 'deaktiver'),
+        'description' => __('Disable the WordPress 7.2 /random/ redirect to a random post', 'deaktiver'),
+    ],
 ];

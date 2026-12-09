@@ -20,4 +20,5 @@ return [
     'rest_user' => false,
     'login_url' => false,
     'login_lang_selector' => false,
+    'random-url' => false,
 ];
