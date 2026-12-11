@@ -11,11 +11,11 @@ class DeaktiveFeed extends DeaktiveBase
     public function disable(): void
     {
         // feeds
-        add_action('do_feed', [$this, 'disable_feed_rss'], 1);
-        add_action('do_feed_rdf', [$this, 'disable_feed_rss'], 1);
-        add_action('do_feed_rss', [$this, 'disable_feed_rss'], 1);
-        add_action('do_feed_rss2', [$this, 'disable_feed_rss'], 1);
-        add_action('do_feed_atom', [$this, 'disable_feed_rss'], 1);
+        add_action('do_feed', [$this, 'disable_feeds_rss'], 1);
+        add_action('do_feed_rdf', [$this, 'disable_feeds_rss'], 1);
+        add_action('do_feed_rss', [$this, 'disable_feeds_rss'], 1);
+        add_action('do_feed_rss2', [$this, 'disable_feeds_rss'], 1);
+        add_action('do_feed_atom', [$this, 'disable_feeds_rss'], 1);
 
         // RSS feed links
         remove_action('wp_head', 'feed_links', 2);
@@ -24,8 +24,8 @@ class DeaktiveFeed extends DeaktiveBase
 
         // comments
         add_filter('feed_links_show_comments_feed', '__return_false');
-        add_action('do_feed_rss2_comments', [$this, 'disable_feed_rss'], 1);
-        add_action('do_feed_atom_comments', [$this, 'disable_feed_rss'], 1);
+        add_action('do_feed_rss2_comments', [$this, 'disable_feeds_rss'], 1);
+        add_action('do_feed_atom_comments', [$this, 'disable_feeds_rss'], 1);
         add_action('template_redirect', [$this, 'disable_comment_feed'], 9);
     }
 

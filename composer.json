@@ -35,7 +35,7 @@
     }
   },
   "scripts": {
-  "test": "php tests/DeaktivePostsResolveTest.php",
+  "test": "php tests/DeaktivePostsResolveTest.php && php tests/DeaktiveFeedTest.php",
   "post-install-cmd": [
     "mozart compose",
     "composer dump-autoload"
