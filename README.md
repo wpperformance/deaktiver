@@ -138,6 +138,10 @@ The public base path is derived from the plugin folder so Bedrock (`/app/plugins
 
 ## Changelog
 
+### 1.6.1
+
+- **Feeds**: fix fatal errors on `/feed/` and other feed URLs by registering the existing `disable_feeds_rss()` callback for RSS, RDF, Atom and comment feeds. Add regression coverage for every feed callback.
+
 ### 1.6.0
 
 - **Random URL**: new `random-url` option to disable the WordPress 7.2 `/random/` endpoint (on by default in core), which 302-redirects visitors to a randomly picked published post. Applies the core filter `wp_enable_random_content_redirect` set to `false` — no random rewrite rules are generated, the random query variable is ignored, and the “Random base” field is hidden from Settings → Permalinks — and flushes the rewrite rules once after enabling so the stored `/random/` rules disappear.
